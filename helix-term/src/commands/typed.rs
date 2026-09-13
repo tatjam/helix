@@ -2914,7 +2914,16 @@ fn yank_diagnostic(
         bail!("No diagnostics under primary selection");
     }
 
-    cx.editor.registers.write(reg, diag)?;
+    let mut merged = Vec::new();
+    let it = diag.into_iter();
+    let elem = it.fold(String::new(), |mut a, b| {
+        a.push_str(&b);
+        a.push('\n');
+        a
+    });
+    merged.push(elem);
+
+    cx.editor.registers.write(reg, merged)?;
     cx.editor.set_status(format!(
         "Yanked {n} diagnostic{} to register {reg}",
         if n == 1 { "" } else { "s" }
