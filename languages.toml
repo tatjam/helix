@@ -3808,7 +3808,7 @@ language-servers = [ "nimlangserver" ]
 
 [[grammar]]
 name = "nim"
-source = { git = "https://github.com/alaviss/tree-sitter-nim", rev = "c5f0ce3b65222f5dbb1a12f9fe894524881ad590" }
+source = { git = "https://github.com/tatjam/tree-sitter-nim", rev = "bf6b025b7c49bab560d221a38248e65c5000a2e4" }
 
 [[language]]
 name = "cabal"
